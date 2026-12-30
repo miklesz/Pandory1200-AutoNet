@@ -1,8 +1,24 @@
 # Pandory1200 AutoNet
 
-An unofficial way to boot THEA1200 into Workbench with networking. All changes live on the USB drive. The console firmware stays untouched.
+Power on THEA1200 and get to Workbench with networking, without having to launch Pandory Services and select **Start Workbench** by hand each time. This unofficial add-on for Pandory1200 1.0 lives on your USB stick. It leaves the console firmware untouched.
 
-**RC2 • Tested on macOS, experimental Linux support • awaiting hardware validation.** The earlier WB22 prototype logged a successful DNS lookup about 39 seconds after Linux started, with a LogiLink WL0237 and a device-specific speedup. RC2 omits that speedup. Boot time varies.
+**[Download RC2](https://github.com/miklesz/Pandory1200-AutoNet/releases/tag/v0.1.0-rc.2)** · [Installation](#prepare-and-install) · [Verification and rollback](#verify-and-recover)
+
+https://github.com/user-attachments/assets/97ffd493-210e-4a94-8b41-16bbd504a0e1
+
+*This 17-second animation replays the boot logs of an earlier prototype on my THEA1200. The first successful DNS lookup came about 39 seconds after Linux started. That setup used a LogiLink WL0237 with an adapter-specific optimisation omitted from RC2. Your boot time will vary.*
+
+## How it works
+
+1. **Before the desktop loads**, an AmigaOS script checks for an IPv4 route. If a route already exists, startup continues as usual. Otherwise the script starts Pandory Services. A marker prevents an immediate restart loop.
+2. **The stock Options menu appears.** The helper checks whether the launcher has the keyboard open again. It sends ↑ once to wrap from the first item, Workbench settings, to the last, Start Workbench. It cannot see the selection, so you confirm it yourself on the first run. You can then enable automatic Return.
+3. **Workbench starts** and a background check logs the IPv4 route and a DNS lookup. You can read the result in AmigaShell. No manual network test is needed.
+
+## What has been tested?
+
+The prototype ran on a physical THEA1200. I tested the RC2 preparation tool on macOS with Amiberry and simulated the menu and keyboard events. **A fresh RC2 installation still needs an end-to-end hardware test.** Linux support is experimental.
+
+If you try it, please [open an issue](https://github.com/miklesz/Pandory1200-AutoNet/issues) with your THEA1200 firmware version, network adapter, preparation OS and what happened at the Options menu. Keep your credentials, ROM and disk images private.
 
 ## Before you start
 

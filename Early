@@ -1,0 +1,17 @@
+FailAt 21
+Stack 32768
+Echo "AutoNet pre-LoadWB" >SYS:PNet29/Log
+Date >>SYS:PNet29/Log
+SYS:PNet29/Probe >SYS:PNet29/Route
+Type SYS:PNet29/Route >>SYS:PNet29/Log
+Search >NIL: SYS:PNet29/Route "BSD + route"
+If WARN
+  Echo Go >SYS:PNet29/Back16
+  If EXISTS SYS:PNet29/Back16
+    Echo "AutoNet Services" >>SYS:PNet29/Log
+    Date >>SYS:PNet29/Log
+    Wait 1
+    SYS:PNet29/Services
+    Echo "Launcher returned" >>SYS:PNet29/Log
+  EndIf
+EndIf

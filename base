@@ -1,0 +1,10 @@
+DH0:C/Assign SYS: DH0:
+DH0:C/Assign C: DH0:C
+C:Assign S: DH0:S
+C:Assign LIBS: DH0:Libs
+C:Assign DEVS: DH0:Devs
+C:Assign L: DH0:L
+C:Assign T: RAM:
+Stack 32768
+FailAt 21
+Path C: ADD

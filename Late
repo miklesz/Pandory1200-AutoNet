@@ -1,0 +1,22 @@
+FailAt 21
+Stack 32768
+If EXISTS SYS:PNet29/Back16
+ Delete SYS:PNet29/Back16 QUIET
+EndIf
+If EXISTS SYS:PNet29/Off
+ Quit
+EndIf
+Date >SYS:PNet29/Result
+Set n 15
+Lab poll
+SYS:PNet29/Probe >SYS:PNet29/State
+Search >NIL: SYS:PNet29/State "lookup OK"
+If WARN
+ Set n `Eval $n - 1`
+ If VAL $n GT 0
+  Wait 1
+  Skip poll BACK
+ EndIf
+EndIf
+Type SYS:PNet29/State >>SYS:PNet29/Result
+Date >>SYS:PNet29/Result

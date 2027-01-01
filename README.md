@@ -1,6 +1,8 @@
 # Pandory1200 AutoNet
 
-Power on THEA1200 and get to Workbench with networking, without having to launch Pandory Services and select **Start Workbench** by hand each time. This unofficial add-on for Pandory1200 1.0 lives on your USB stick. It leaves the console firmware untouched.
+Power on THEA1200 and get to Workbench with networking, without having to launch Pandory Services and select **Start Workbench** by hand each time. This unofficial add-on for Pandory1200 lives on your USB stick. It leaves the console firmware untouched.
+
+**Pandory1200 1.1 preview (2027-01-01):** Use [the 1.1 test ZIP](https://github.com/miklesz/Pandory1200-AutoNet/releases/download/v0.1.0-rc.2/Pandory1200-AutoNet-1.1-test.zip) and its included instructions. The original RC2 ZIP is for 1.0. Preparation and menu automation were checked offline on macOS with Amiberry. Full hardware validation of the 1.1 preview is pending. The separate direct-boot prototype is not included. Do not mix 1.0 and 1.1 files.
 
 **[Download RC2](https://github.com/miklesz/Pandory1200-AutoNet/releases/tag/v0.1.0-rc.2)** · [Installation](#prepare-and-install) · [Verification and rollback](#verify-and-recover)
 
@@ -26,7 +28,7 @@ Use a spare copy of the drive. Boot Workbench directly on power-up. Configure ne
 
 At the stock Options screen, make sure **Workbench settings** is highlighted. Press **Up** once. If **Start Workbench** is highlighted, press **Return**. If your menu behaves differently, stop here.
 
-You'll need the original Pandory1200 1.0 USB files, a working stock THEA1200 Workbench system VHD and UAE settings, your own 512 KiB A1200 Kickstart 3.1 ROM, Python 3.10+, 7-Zip (7zz) and a native Amiberry executable with SDL dummy video support. Use only your own trusted system files. Quit Amiberry. On a Mac with Homebrew, install missing command-line tools with `brew install python sevenzip`.
+You'll need the original USB files from the matching Pandory1200 distribution, a working stock THEA1200 Workbench system VHD and UAE settings, your own 512 KiB A1200 Kickstart 3.1 ROM, Python 3.10+, 7-Zip (7zz) and a native Amiberry executable with SDL dummy video support. Use only your own trusted system files. Quit Amiberry. On a Mac with Homebrew, install missing command-line tools with `brew install python sevenzip`.
 
 On Linux, install Python 3.10+ with lzma, a POSIX shell, 7-Zip with the `7zz` command and Amiberry. Check `command -v 7zz amiberry`. If Amiberry is outside PATH, run `export AMIBERRY="/absolute/path/to/amiberry"`. On macOS the tool also checks /Applications/Amiberry.app. Replace /Volumes/THEA1200 throughout with the actual USB mount point (for example /media/alex/THEA1200). File names are case-sensitive on Linux. Avoid commas and colons in paths.
 

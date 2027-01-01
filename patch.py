@@ -9,19 +9,24 @@ ROOT = P(__file__).resolve().parent
 
 
 def patch(src):
+    digest = hashlib.sha256(src).hexdigest()
+    stock11 = 'a008cb81c2a11acb595ed8bb302c6043646bfbc7d86841d87854fa37c77684ea'
     if (
         hashlib.sha256(src).hexdigest()
-        != "6e4f7c973d32e5ac03c78a7e425c56056bd685c8ea3a9e7930bf1f2020ed55dc"
+        not in (stock11, "6e4f7c973d32e5ac03c78a7e425c56056bd685c8ea3a9e7930bf1f2020ed55dc")
     ):
-        raise ValueError("Expected an unmodified supported Pandory1200 1.0 image")
+        raise ValueError("Expected an unmodified supported Pandory1200 1.0 or 1.1 image")
     pads = []
     pos = 27106164
     n = 34288
+    new_layout = digest in (stock11, )
+    if new_layout:
+        pos, n = 31853392, 34728
     raw = lzma.decompress(src[pos : pos + n])
 
     def change(name, command):
         nonlocal raw
-        i, l = {"hdf-session": (42954, 16134), "persistent-services": (93901, 3125)}[
+        i, l = {"hdf-session": (45310 if new_layout else 42954, 16134), "persistent-services": (97692 if new_layout else 93901, 3125)}[
             name
         ]
         a = raw[i : i + l]
